@@ -8,16 +8,10 @@
 
 ## 本地运行
 
-直接浏览器打开 `index.html`，无需安装任何东西。
-
-也可用 Node.js 运行（保护 API Key）：
-
-```bash
-npm install
-cp .env.example .env   # 编辑 .env 填入你的 Key
-npm start              # → http://localhost:3000
-```
+直接浏览器打开 `index.html` 即可使用，无需安装任何依赖。
 
 ## 技术栈
 
-- 前端：HTML/CSS/JS（无框架），支持 SSE 流式响应、Markdown 渲染、图片和文本文件上传
+- 纯静态页面：HTML / CSS / JavaScript，无框架、无构建工具
+- 支持 SSE 流式响应、Markdown 渲染（marked.js）、图片和文本文件上传
+- 部署于 GitHub Pages
