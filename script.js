@@ -138,9 +138,22 @@ function normalizeApiUrl(rawUrl) {
     if (!/^https?:\/\//i.test(trimmed)) {
         throw new Error('接口地址必须以 http:// 或 https:// 开头');
     }
+
+    let parsed;
+    try {
+        parsed = new URL(trimmed);
+    } catch (_) {
+        throw new Error('接口地址格式无效，请检查后重试');
+    }
+
     const clean = trimmed.replace(/\/+$/, '');
-    if (/\/chat\/completions$/i.test(clean)) return clean;
-    if (/\/v\d+$/i.test(clean)) return `${clean}/chat/completions`;
+    const pathname = parsed.pathname.replace(/\/+$/, '');
+
+    if (/\/chat\/completions$/i.test(pathname)) return clean;
+    if (!pathname) return `${clean}/v1/chat/completions`;
+    if (/\/(v\d+[a-z0-9-]*|openai|beta|api|compatible-mode)$/i.test(pathname)) {
+        return `${clean}/chat/completions`;
+    }
     return clean;
 }
 
