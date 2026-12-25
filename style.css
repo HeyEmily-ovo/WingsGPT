@@ -520,7 +520,7 @@ body:not(.sidebar-collapsed) .cmd-toggle {
     font-size: 13px;
 }
 
-.cmd-model-btn {
+.cmd-model-display {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -531,13 +531,8 @@ body:not(.sidebar-collapsed) .cmd-toggle {
     color: var(--ef-cmdbar-fg);
     font-family: var(--ef-font-ui);
     font-size: 13.5px;
-    cursor: pointer;
     max-width: 310px;
-    transition: border-color 0.18s;
-}
-
-.cmd-model-btn:hover {
-    border-color: var(--ef-signal);
+    user-select: none;
 }
 
 .cmd-model-key {
@@ -557,25 +552,40 @@ body:not(.sidebar-collapsed) .cmd-toggle {
     white-space: nowrap;
 }
 
-.cmd-util-btn {
+.cmd-theme-btn {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
     height: 36px;
-    padding: 0 13px;
-    border: 1px solid #353535;
-    background: transparent;
+    padding: 0 4px 0 0;
+    border: 0;
+    background: linear-gradient(-45deg, transparent 6px, #2a2a2a 6.5px);
     color: var(--ef-cmdbar-fg);
-    font-family: var(--ef-font-ui);
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.18s, background-color 0.18s, color 0.18s;
+    transition: background-color 0.18s, color 0.18s;
     flex-shrink: 0;
 }
 
-.cmd-util-btn:hover {
-    border-color: var(--ef-signal);
-    background: var(--ef-signal);
+.cmd-theme-btn:hover {
+    background: linear-gradient(-45deg, transparent 6px, var(--ef-signal) 6.5px);
     color: var(--ef-on-signal);
+}
+
+.theme-icon {
+    width: 18px;
+    height: 18px;
+    display: none;
+}
+
+:root[data-theme='light'] .theme-icon-moon,
+:root:not([data-theme='dark']) .theme-icon-moon {
+    display: block;
+}
+
+:root[data-theme='dark'] .theme-icon-sun {
+    display: block;
 }
 
 /* ---------- Workspace Layout ---------- */
@@ -1816,16 +1826,15 @@ main.chat-stage {
         letter-spacing: 0.06em;
     }
 
-    .cmd-model-btn {
-        max-width: 142px;
-        padding: 0 7px;
-        gap: 5px;
+    .cmd-model-display {
+        max-width: 190px;
+        padding: 0 8px;
+        gap: 6px;
         font-size: 12.5px;
     }
 
-    .cmd-util-btn {
-        padding: 0 8px;
-        font-size: 13px;
+    .cmd-theme-btn {
+        width: 38px;
     }
 
     #toast-container {
@@ -1900,8 +1909,8 @@ main.chat-stage {
         display: none;
     }
 
-    .cmd-model-btn {
-        max-width: 152px;
+    .cmd-model-display {
+        max-width: 210px;
     }
 }
 

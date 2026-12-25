@@ -62,8 +62,11 @@ function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', normalized);
     const btn = document.getElementById('theme-toggle-btn');
     if (btn) {
-        btn.setAttribute('aria-pressed', String(normalized === 'dark'));
-        btn.textContent = normalized === 'dark' ? '浅色' : '深色';
+        const isDark = normalized === 'dark';
+        const label = isDark ? '切换至浅色主题' : '切换至深色主题';
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-label', label);
     }
 }
 
@@ -1650,9 +1653,7 @@ function bindEvents() {
     document.getElementById('mobile-overlay').addEventListener('click', toggleSidebar);
     document.getElementById('new-chat-btn').addEventListener('click', createNewChat);
     document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
-    document.getElementById('settings-btn').addEventListener('click', () => openSettingsModal(false));
     document.getElementById('sidebar-settings-btn').addEventListener('click', () => openSettingsModal(false));
-    document.getElementById('model-badge').addEventListener('click', () => openSettingsModal(!settings.apiKey.trim()));
 
     const userInput = document.getElementById('user-input');
     userInput.addEventListener('input', autoResizeTextarea);
@@ -1715,7 +1716,8 @@ function bindEvents() {
     document.getElementById('chat-box').addEventListener('scroll', updateScrollBottomBtn);
     document.getElementById('scroll-bottom-btn').addEventListener('click', () => scrollToBottom(true));
 
-    document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+    // 仅图片/文件预览弹窗支持点击背景关闭，设置与确认类表单弹窗需显式点击按钮关闭
+    document.querySelectorAll('.modal-overlay[data-backdrop-close="true"]').forEach((overlay) => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) {
                 overlay.classList.remove('active');

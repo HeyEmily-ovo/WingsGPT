@@ -58,13 +58,27 @@
     </div>
 
     <div class="cmdbar-right">
-        <button id="model-badge" class="cmd-model-btn" type="button" title="点击切换模型或配置 API Key">
+        <div id="model-badge" class="cmd-model-display" aria-label="当前模型与接口状态">
             <span class="cmd-model-key">MODEL</span>
             <span id="model-badge-text" class="cmd-model-val">gemini-2.5-flash</span>
             <span id="model-status-state" class="ef-state is-alert">未配置</span>
+        </div>
+        <button id="theme-toggle-btn" class="cmd-theme-btn" type="button" aria-pressed="false" title="切换至深色主题" aria-label="切换至深色主题">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true">
+                <polygon points="19.5,14.5 16.5,18.5 10.5,19.5 5.5,16 4.5,10 7.5,5.5 12.5,4.5 10.2,8.8 11.4,13.4 15.6,14.4"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polygon points="9.5,7 14.5,7 17,9.5 17,14.5 14.5,17 9.5,17 7,14.5 7,9.5"/>
+                <line x1="12" y1="2.5" x2="12" y2="4.5"/>
+                <line x1="12" y1="19.5" x2="12" y2="21.5"/>
+                <line x1="2.5" y1="12" x2="4.5" y2="12"/>
+                <line x1="19.5" y1="12" x2="21.5" y2="12"/>
+                <line x1="5.2" y1="5.2" x2="6.7" y2="6.7"/>
+                <line x1="17.3" y1="17.3" x2="18.8" y2="18.8"/>
+                <line x1="18.8" y1="5.2" x2="17.3" y2="6.7"/>
+                <line x1="6.7" y1="17.3" x2="5.2" y2="18.8"/>
+            </svg>
         </button>
-        <button id="theme-toggle-btn" class="cmd-util-btn" type="button" aria-pressed="false" title="切换浅色/深色主题">深浅</button>
-        <button id="settings-btn" class="cmd-util-btn" type="button" title="打开接口与对话设置">设置</button>
     </div>
 </header>
 
@@ -185,7 +199,7 @@
 </div>
 
 <!-- 图片灯箱 -->
-<div id="lightbox" class="modal-overlay" role="dialog" aria-modal="true" aria-label="图片预览">
+<div id="lightbox" class="modal-overlay" data-backdrop-close="true" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lightbox-frame">
         <div class="lightbox-bar">
             <span class="ef-eyebrow slash">IMAGE PREVIEW</span>
@@ -196,7 +210,7 @@
 </div>
 
 <!-- 文本附件预览 -->
-<div id="text-viewer" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="text-viewer-title">
+<div id="text-viewer" class="modal-overlay" data-backdrop-close="true" role="dialog" aria-modal="true" aria-labelledby="text-viewer-title">
     <div class="ef-panel modal-container text-viewer-container">
         <div class="modal-header">
             <div class="ef-pair header-pair">
