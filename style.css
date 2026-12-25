@@ -117,7 +117,7 @@ body.ef {
     content: '';
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     background: var(--ef-contour);
     -webkit-mask:
@@ -592,7 +592,6 @@ body:not(.sidebar-collapsed) .cmd-toggle {
 
 .workspace {
     position: relative;
-    z-index: 1;
     flex: 1;
     min-height: 0;
     display: flex;
@@ -609,7 +608,7 @@ aside#sidebar {
     flex-direction: column;
     flex-shrink: 0;
     transition: margin-left 0.3s var(--ef-mech);
-    z-index: 200;
+    z-index: 210;
 }
 
 aside#sidebar.collapsed {
@@ -1791,9 +1790,16 @@ main.chat-stage {
 #mobile-overlay {
     display: none;
     position: fixed;
-    inset: 0;
-    background: var(--ef-scrim);
+    top: 59px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(22, 22, 22, 0.32);
     z-index: 180;
+}
+
+:root[data-theme='dark'] #mobile-overlay {
+    background: rgba(0, 0, 0, 0.45);
 }
 
 #mobile-overlay.active {
