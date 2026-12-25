@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Outer dark ink chamfered silhouette -->
+  <polygon points="0,0 64,0 64,48 48,64 0,64" fill="#161616"/>
+  <!-- Signature 3-color top micro-strip -->
+  <rect x="0" y="0" width="21.34" height="4" fill="#FF00F0"/>
+  <rect x="21.34" y="0" width="21.33" height="4" fill="#FFFA00"/>
+  <rect x="42.67" y="0" width="21.33" height="4" fill="#00FFA2"/>
+  <!-- Inner acid-yellow chamfered plate -->
+  <polygon points="3,6 61,6 61,47 47,61 3,61" fill="#FFFA00"/>
+  <!-- Bold wide geometric W monogram -->
+  <polygon points="9,18 17.5,18 22.2,38.5 28.5,22 35.5,22 41.8,38.5 46.5,18 55,18 46.2,48 38.8,48 32,30.8 25.2,48 17.8,48" fill="#161616"/>
+</svg>

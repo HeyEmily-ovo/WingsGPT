@@ -499,18 +499,11 @@ body:not(.sidebar-collapsed) .cmd-toggle {
     user-select: none;
 }
 
-.brand-seal {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.brand-seal-img {
+    display: block;
     width: 28px;
     height: 28px;
-    background: linear-gradient(-45deg, transparent 5px, var(--ef-signal) 5.5px);
-    color: var(--ef-on-signal);
-    font-family: var(--ef-font-ui);
-    font-weight: 800;
-    font-stretch: var(--ef-wider);
-    font-size: 15px;
+    flex-shrink: 0;
 }
 
 .brand-name {

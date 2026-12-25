@@ -49,6 +49,9 @@
 ├── style.css                  # 浅/深双主题样式、工业风组件与响应式布局
 ├── script.js                  # BYOK 设置、SSE 流式引擎、XSS 清洗、压缩上传与导出
 ├── assets/
+│   ├── favicon.svg            # 网站 SVG 矢量图标与品牌徽记
+│   ├── favicon-32.png         # 32x32 PNG 图标回退
+│   ├── apple-touch-icon.png   # 180x180 iOS 主屏图标
 │   └── contours/
 │       ├── contour-a.svg      # 右上背景流动等高线
 │       └── contour-b.svg      # 左下背景流动等高线
