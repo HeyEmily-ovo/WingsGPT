@@ -213,7 +213,7 @@
 </div>
 
 <!-- 重命名弹窗 -->
-<div id="rename-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
+<div id="rename-modal" class="modal-overlay modal-overlay-top" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
     <div class="ef-panel cut-br modal-card">
         <p class="ef-eyebrow slash">RENAME</p>
         <h2 id="rename-modal-title" class="modal-heading">重命名对话</h2>
@@ -231,7 +231,7 @@
 </div>
 
 <!-- 删除单条对话弹窗 -->
-<div id="delete-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+<div id="delete-modal" class="modal-overlay modal-overlay-top" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
     <div class="ef-panel cut-br modal-card">
         <p class="ef-eyebrow slash">CONFIRM</p>
         <h2 id="delete-modal-title" class="modal-heading">删除这段对话？</h2>
@@ -239,19 +239,6 @@
         <div class="ef-actions modal-actions">
             <button id="delete-cancel" class="ef-btn small" type="button">取消</button>
             <button id="delete-confirm" class="ef-btn small danger" type="button">删除</button>
-        </div>
-    </div>
-</div>
-
-<!-- 清空全部对话弹窗 -->
-<div id="clear-all-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="clear-all-modal-title">
-    <div class="ef-panel cut-br modal-card">
-        <p class="ef-eyebrow slash">DANGER</p>
-        <h2 id="clear-all-modal-title" class="modal-heading">清空所有对话？</h2>
-        <p class="modal-desc ef-read">本地保存的所有历史会话将被清空，你的接口设置会被保留。此操作不可恢复。</p>
-        <div class="ef-actions modal-actions">
-            <button id="clear-all-cancel" class="ef-btn small" type="button">取消</button>
-            <button id="clear-all-confirm" class="ef-btn small danger" type="button">全部删除</button>
         </div>
     </div>
 </div>
@@ -354,11 +341,24 @@
         </div>
 
         <div class="settings-footer">
-            <button id="reset-settings-btn" class="ef-btn small" type="button">恢复默认参数</button>
+            <button id="reset-settings-btn" class="ef-btn small" type="button" title="清空 API Key、接口地址、模型名称和系统提示词，保留上下文条数">清空参数</button>
             <div class="ef-actions">
                 <button id="settings-cancel" class="ef-btn small" type="button">取消</button>
                 <button id="settings-save" class="ef-btn small go" type="button">保存设置</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- 清空全部对话弹窗（置于设置弹窗之后且更高层级，防止被遮挡） -->
+<div id="clear-all-modal" class="modal-overlay modal-overlay-top" role="dialog" aria-modal="true" aria-labelledby="clear-all-modal-title">
+    <div class="ef-panel cut-br modal-card">
+        <p class="ef-eyebrow slash">DANGER</p>
+        <h2 id="clear-all-modal-title" class="modal-heading">清空所有对话？</h2>
+        <p class="modal-desc ef-read">本地保存的所有历史会话将被清空，你的接口设置会被保留。此操作不可恢复。</p>
+        <div class="ef-actions modal-actions">
+            <button id="clear-all-cancel" class="ef-btn small" type="button">取消</button>
+            <button id="clear-all-confirm" class="ef-btn small danger" type="button">全部删除</button>
         </div>
     </div>
 </div>

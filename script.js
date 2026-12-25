@@ -286,14 +286,34 @@ function loadSettings() {
         const parsed = JSON.parse(raw);
         return {
             apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
-            baseUrl: typeof parsed.baseUrl === 'string' && parsed.baseUrl.trim() ? parsed.baseUrl.trim() : DEFAULT_SETTINGS.baseUrl,
-            model: typeof parsed.model === 'string' && parsed.model.trim() ? parsed.model.trim() : DEFAULT_SETTINGS.model,
+            baseUrl: typeof parsed.baseUrl === 'string' ? parsed.baseUrl.trim() : DEFAULT_SETTINGS.baseUrl,
+            model: typeof parsed.model === 'string' ? parsed.model.trim() : DEFAULT_SETTINGS.model,
             systemPrompt: typeof parsed.systemPrompt === 'string' ? parsed.systemPrompt : '',
             maxContext: clampContext(parsed.maxContext)
         };
     } catch (_) {
         return { ...DEFAULT_SETTINGS };
     }
+}
+
+function isApiConfigured() {
+    return Boolean(settings.apiKey.trim() && settings.baseUrl.trim() && settings.model.trim());
+}
+
+function ensureApiConfigured() {
+    if (isApiConfigured()) return true;
+    showToast('请先在设置中填写 API Key、接口地址和模型名称');
+    openSettingsModal(false);
+    setTimeout(() => {
+        if (!settings.apiKey.trim()) {
+            document.getElementById('setting-api-key').focus();
+        } else if (!settings.baseUrl.trim()) {
+            document.getElementById('setting-base-url').focus();
+        } else if (!settings.model.trim()) {
+            document.getElementById('setting-model').focus();
+        }
+    }, 60);
+    return false;
 }
 
 function clampContext(val) {
@@ -454,12 +474,12 @@ function updateStorageUsage() {
 function updateModelBadge() {
     const text = document.getElementById('model-badge-text');
     const state = document.getElementById('model-status-state');
-    const hasKey = Boolean(settings.apiKey.trim());
+    const configured = isApiConfigured();
 
-    if (text) text.textContent = settings.model || DEFAULT_SETTINGS.model;
+    if (text) text.textContent = settings.model.trim() || '未选择模型';
     if (state) {
-        state.textContent = hasKey ? '就绪' : '未配置';
-        state.className = hasKey ? 'ef-state' : 'ef-state is-alert';
+        state.textContent = configured ? '就绪' : '未配置';
+        state.className = configured ? 'ef-state' : 'ef-state is-alert';
     }
 }
 
@@ -516,16 +536,18 @@ function openSettingsModal(focusKey = false) {
 function handleSaveSettings() {
     const apiKey = document.getElementById('setting-api-key').value.trim();
     const rawBaseUrl = document.getElementById('setting-base-url').value.trim();
-    const model = document.getElementById('setting-model').value.trim() || DEFAULT_SETTINGS.model;
+    const model = document.getElementById('setting-model').value.trim();
     const systemPrompt = document.getElementById('setting-system-prompt').value.trim();
     const maxContext = clampContext(document.getElementById('setting-max-context').value);
 
-    let normalizedUrl;
-    try {
-        normalizedUrl = normalizeApiUrl(rawBaseUrl || DEFAULT_SETTINGS.baseUrl);
-    } catch (err) {
-        setSettingsNotice(err.message);
-        return;
+    let normalizedUrl = '';
+    if (rawBaseUrl) {
+        try {
+            normalizedUrl = normalizeApiUrl(rawBaseUrl);
+        } catch (err) {
+            setSettingsNotice(err.message);
+            return;
+        }
     }
 
     setSettingsNotice('');
@@ -541,7 +563,7 @@ function handleSaveSettings() {
         updateModelBadge();
         updateSessionBar();
         closeModal('settings-modal');
-        showToast(apiKey ? '设置已保存' : '设置已保存，尚未填写 API Key');
+        showToast(isApiConfigured() ? '设置已保存' : '设置已保存（尚有接口参数未填写）');
 
         const currentChat = getCurrentChat();
         if (currentChat && currentChat.messages.length === 0) {
@@ -552,11 +574,30 @@ function handleSaveSettings() {
 
 function handleResetSettings() {
     setSettingsNotice('');
-    document.getElementById('setting-base-url').value = DEFAULT_SETTINGS.baseUrl;
-    document.getElementById('setting-model').value = DEFAULT_SETTINGS.model;
-    document.getElementById('setting-system-prompt').value = DEFAULT_SETTINGS.systemPrompt;
-    document.getElementById('setting-max-context').value = DEFAULT_SETTINGS.maxContext;
-    showToast('已恢复默认参数，点击保存生效');
+    const maxContext = clampContext(document.getElementById('setting-max-context').value);
+
+    document.getElementById('setting-api-key').value = '';
+    document.getElementById('setting-base-url').value = '';
+    document.getElementById('setting-model').value = '';
+    document.getElementById('setting-system-prompt').value = '';
+
+    settings = {
+        apiKey: '',
+        baseUrl: '',
+        model: '',
+        systemPrompt: '',
+        maxContext
+    };
+
+    if (saveSettings()) {
+        updateModelBadge();
+        updateSessionBar();
+        const currentChat = getCurrentChat();
+        if (currentChat && currentChat.messages.length === 0) {
+            renderWelcomeScreen();
+        }
+        showToast('已清空接口参数（已保留上下文条数）');
+    }
 }
 
 // --- 数据导出 ---
@@ -853,9 +894,7 @@ async function sendMsg(overrideText = null) {
         return;
     }
 
-    if (!settings.apiKey.trim()) {
-        showToast('请先配置 API Key 后再发送消息');
-        openSettingsModal(true);
+    if (!ensureApiConfigured()) {
         return;
     }
 
@@ -1081,9 +1120,7 @@ async function regenerateFromMessage(msgId) {
         showToast('请先停止当前生成后再重试');
         return;
     }
-    if (!settings.apiKey.trim()) {
-        showToast('请先配置 API Key');
-        openSettingsModal(true);
+    if (!ensureApiConfigured()) {
         return;
     }
     const chat = getCurrentChat();
@@ -1163,14 +1200,14 @@ function renderWelcomeScreen() {
     sub.appendChild(document.createTextNode('。输入消息开始对话，也可以直接拖拽文件或按 Ctrl+V 粘贴截图进行分析。'));
     wrap.appendChild(sub);
 
-    if (!settings.apiKey.trim()) {
+    if (!isApiConfigured()) {
         const notice = document.createElement('div');
         notice.className = 'ef-notice welcome-notice';
         notice.setAttribute('data-flag', '未配置');
 
         const textWrap = document.createElement('span');
         textWrap.className = 'welcome-notice-text ef-read';
-        textWrap.textContent = '尚未填写 API Key，请先在设置中配置你自己的 OpenAI 兼容密钥。';
+        textWrap.textContent = '尚未完成接口配置，请先在设置中填写 API Key、接口地址和模型名称。';
 
         const cfgBtn = document.createElement('button');
         cfgBtn.type = 'button';

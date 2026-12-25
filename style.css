@@ -1455,6 +1455,10 @@ main.chat-stage {
     padding: 16px;
 }
 
+.modal-overlay-top {
+    z-index: 1100;
+}
+
 .modal-overlay.active {
     display: flex;
     animation: ef-scrim-in 0.2s var(--ef-mech);
@@ -1477,6 +1481,8 @@ main.chat-stage {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 5;
+    pointer-events: none;
     width: 18%;
     height: 5px;
     background: var(--ef-ink);
@@ -1501,12 +1507,12 @@ main.chat-stage {
     width: 100%;
     max-width: 420px;
     padding: 24px 24px 26px;
-    animation: ef-dialog-in 0.26s var(--ef-snap);
+    animation: ef-dialog-in 0.22s var(--ef-snap);
 }
 
 @keyframes ef-dialog-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(10px); }
+    to { transform: none; }
 }
 
 .modal-heading {
